@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier – CISSÉ</title>
+<style>
+body{margin:0;background:#fff8f1;color:#14213d;font-family:system-ui,sans-serif}
+.wrap{max-width:600px;margin:auto;padding:20px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+a,button{display:inline-block;font:700 .9rem system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:2px solid #14213d;background:none;color:#14213d;text-decoration:none;cursor:pointer}
+a.on{background:#ff7a1a;border-color:#ff7a1a}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #f1dfcf;padding:12px 0}
+#cmd{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#cmd[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<a href="acc.html">Accueil</a>
+<a href="maillot3.html">Voir les maillots</a>
+<a class="on" href="pan2.html">Panier (<span id="nb">0</span>)</a>
+</nav>
+<h1>Ton panier</h1>
+<div id="lignes"></div>
+<h3 id="total"></h3>
+<a id="cmd">Commander sur WhatsApp</a>
+</div>
+<script>
+const NUM_WHATSAPP="2250703629984"; /* ton numéro : 225..., sans le + */
+let P={};
+try{P=JSON.parse(localStorage.getItem("panier"))||{}}catch(e){}
+
+function afficher(){
+ const l=Object.entries(P);
+ let total=0,nb=0;
+ l.forEach(([nom,x])=>{total+=x.prix*x.q;nb+=x.q});
+ document.getElementById("nb").textContent=nb;
+ document.getElementById("lignes").innerHTML=l.length
+  ?l.map(([nom,x])=>`<div class="ligne"><div><b>${nom}</b> × ${x.q}<br>${x.prix*x.q} FCFA</div><button data-nom="${nom}">Retirer</button></div>`).join("")
+  :"<p>Ton panier est vide.</p>";
+ document.getElementById("total").textContent="Total : "+total+" FCFA";
+ const cmd=document.getElementById("cmd");
+ cmd.hidden=!l.length;
+ const msg="Bonjour, je veux commander :\n"+l.map(([nom,x])=>"- "+nom+" × "+x.q).join("\n")+"\nTotal : "+total+" FCFA";
+ cmd.href="https://wa.me/"+NUM_WHATSAPP+"?text="+encodeURIComponent(msg);
+}
+
+document.getElementById("lignes").onclick=e=>{
+ const nom=e.target.dataset.nom;
+ if(!nom)return;
+ if(--P[nom].q<1)delete P[nom];
+ try{localStorage.setItem("panier",JSON.stringify(P))}catch(err){}
+ afficher();
+};
+afficher();
+</script>
+</body>
+</html>

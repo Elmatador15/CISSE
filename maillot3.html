@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos maillots – CISSÉ</title>
+<style>
+:root{--bg:#fff8f1;--card:#fff;--text:#14213d;--soft:#5b6785;--orange:#ff7a1a;--blue:#1d4ed8;--line:#f1dfcf;--slot:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1226;--card:#121c3a;--text:#f3f5fb;--soft:#a8b3d1;--line:#22305c;--slot:#1f2b4a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:16px;padding-bottom:16px}
+.logo{font-weight:900;font-size:1.6rem}
+.nav{font:700 .9rem system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:2px solid var(--text);background:none;color:var(--text);text-decoration:none;display:inline-block;cursor:pointer}
+.nav.on{background:var(--orange);border-color:var(--orange);color:#14213d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.slot{aspect-ratio:1;background:var(--slot)}
+.slot img{display:block;width:100%;height:100%;object-fit:contain}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px}
+.price{font-size:1.4rem;font-weight:800;color:var(--orange)}
+.soft{color:var(--soft);font-size:.9rem}
+.actions{display:flex;gap:8px;margin-top:6px}
+.order{flex:1;text-align:center;background:var(--blue);color:#fff;text-decoration:none;padding:9px;border-radius:10px;font-weight:700;font-size:.85rem}
+.add{width:52px;border:2px solid var(--orange);background:none;border-radius:10px;font-size:1.2rem;cursor:pointer}
+footer{margin-top:40px;background:#0b1f4d;color:#fff;border-top:6px solid var(--orange);padding:24px 20px;text-align:center}
+</style>
+</head>
+<body>
+<header class="wrap">
+<div class="logo">CISSÉ</div>
+<nav><a class="nav" href="acc.html">Accueil</a> <a class="nav on" href="maillot3.html">Voir les maillots</a> <a class="nav" href="pan2.html">Panier (<span id="nb">0</span>)</a></nav>
+</header>
+<div class="wrap">
+<h1>Nos maillots</h1>
+<p class="soft">Choisis ton maillot et commande sur WhatsApp.</p>
+<main class="grid" id="grid"></main>
+</div>
+<footer><h3>Contact</h3><p>Téléphone : 0703629984<br>Bouaké, Côte d’Ivoire</p><small>© 2026 CISSÉ</small></footer>
+<script>
+/* MODIFIE ICI : image, nom, description, prix */
+const MAILLOTS=[
+ ["barca.jpeg","Maillot du Barça 1","Le premier modèle du Barça, pour les vrais supporters.","7000"],
+ ["as.jpeg","Maillot d’Aston Villa","Montre ton soutien aux Villans avec style.","7000"],
+ ["barca2.jpeg","Maillot du Barça 2","Un deuxième modèle du Barça pour changer de look.","7000"],
+ ["bayern.jpeg","Maillot du Bayern","La force du géant de Munich sur tes épaules.","7000"],
+ ["city.jpeg","Maillot de Manchester City","Pour les fans du jeu des Citizens.","7000"],
+ ["inter.jpeg","Maillot de l’Inter","L’élégance de l’Inter Milan, au stade comme en ville.","7000"],
+ ["lens.jpeg","Maillot de Lens","Porte la ferveur des Sang et Or.","7000"],
+ ["milan.jpeg","Maillot du Milan","Un classique pour les passionnés du Milan AC.","7000"],
+ ["psg.jpeg","Maillot du PSG","Affiche ton amour pour le club de Paris.","7000"],
+ ["real.jpeg","Maillot du Real Madrid","Pour les supporters du club aux nombreuses étoiles.","7000"]
+];
+const NUM_WHATSAPP="2250703629984"; /* ton numéro : 225..., sans le + */
+
+/* Le panier */
+let P={};
+try{P=JSON.parse(localStorage.getItem("panier"))||{}}catch(e){}
+const compter=()=>document.getElementById("nb").textContent=Object.values(P).reduce((a,x)=>a+x.q,0);
+
+MAILLOTS.forEach(([image,nom,texte,prix])=>{
+ const msg=encodeURIComponent("Bonjour, je veux le "+nom+" ("+prix+" FCFA)");
+ document.getElementById("grid").insertAdjacentHTML("beforeend",
+ `<article class="card"><div class="slot"><img src="${image}" alt="${nom}"></div>
+ <div class="body"><h2>${nom}</h2><p class="soft">${texte}</p><div class="price">${prix} FCFA</div><p class="soft">Tailles : S, M, L, XL</p>
+ <div class="actions"><a class="order" href="https://wa.me/${NUM_WHATSAPP}?text=${msg}">Commander sur WhatsApp</a>
+ <button class="add" data-nom="${nom}" data-prix="${prix}" aria-label="Ajouter au panier">🛒</button></div></div></article>`);
+});
+
+document.getElementById("grid").onclick=e=>{
+ const b=e.target.closest(".add");
+ if(!b)return;
+ const {nom,prix}=b.dataset;
+ P[nom]={q:(P[nom]?.q||0)+1,prix:Number(prix)};
+ try{localStorage.setItem("panier",JSON.stringify(P))}catch(err){}
+ compter();
+ b.textContent="✅";
+ setTimeout(()=>b.textContent="🛒",800);
+};
+compter();
+</script>
+</body>
+</html>

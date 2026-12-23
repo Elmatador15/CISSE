@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISSÉ, maillots de foot à Bouaké</title>
+<style>
+:root{--bg:#fff8f1;--card:#fff;--text:#14213d;--soft:#5b6785;--red:#ff7a1a;--line:#f1dfcf}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1226;--card:#121c3a;--text:#f3f5fb;--soft:#a8b3d1;--line:#22305c;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+.top{background:linear-gradient(90deg,#ff7a1a,#ffb347);color:#14213d;text-align:center;font-weight:700;padding:10px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 0}
+.logo{font-weight:900;font-size:1.6rem}
+.btn{display:inline-block;text-decoration:none;font:700 .9rem system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:2px solid var(--text);background:none;color:var(--text);cursor:pointer}
+.btn.on{background:var(--red);border-color:var(--red);color:#14213d}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;padding:24px 0 40px}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.1;font-weight:900}
+.hero p{color:var(--soft);margin-top:16px}
+.visual{background:linear-gradient(135deg,#1d4ed8,#0b1f4d);border-radius:28px;padding:24px;position:relative;overflow:hidden}
+.visual::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--red);right:-60px;top:-60px}
+.visual svg,.visual img{position:relative;display:block;width:100%;max-width:300px;margin:auto}
+h2{font-size:1.7rem;font-weight:900;margin:28px 0 16px}
+h2::after{content:"";display:block;width:60px;height:5px;background:var(--red);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-bottom:5px solid var(--red);border-radius:20px;padding:22px}
+.box p{color:var(--soft)}
+footer{background:#0b1f4d;color:#fff;border-top:6px solid var(--red);margin-top:40px;padding:8px 0 24px}
+</style>
+</head>
+<body>
+<div class="top">Bienvenue chez CISSÉ, les maillots de foot à Bouaké</div>
+<div class="wrap">
+<nav>
+<div class="logo">CISSÉ</div>
+<div><a class="btn on" href="acc.html">Accueil</a> <a class="btn" href="maillot3.html">Voir les maillots</a> <a class="btn" href="pan2.html">Panier</a></button></div>
+</nav>
+<div class="hero">
+<div>
+<h1>Trouve le maillot qui te ressemble</h1>
+<p>Jour de match, partie entre amis ou sortie en ville : porte les couleurs de ton équipe avec fierté. Choisis ton maillot, ta taille, et contacte-nous.</p>
+</div>
+<div class="visual">
+<!-- METS TA PHOTO ICI : remplace tout le bloc <svg>...</svg> par <img src="maillot.jpg" alt="Maillot CISSÉ"> -->
+<svg viewBox="0 0 200 200" role="img" aria-label="Exemple de maillot"><path d="M65 20 20 45 35 85 55 75V180H145V75L165 85 180 45 135 20Q100 50 65 20Z" fill="#fff8f1" stroke="#ff7a1a" stroke-width="6"/><text x="100" y="135" text-anchor="middle" font-size="52" font-weight="900" fill="#1d4ed8">10</text></svg>
+</div>
+</div>
+<h2>À propos</h2>
+<div class="grid">
+<div class="box"><h3>La boutique</h3><p>CISSÉ est une boutique de maillots de foot pour les passionnés de Bouaké.</p></div>
+<div class="box"><h3>Commande facile</h3><p>Contacte-nous avec le nom de l’équipe et ta taille.</p></div>
+<div class="box"><h3>Contact direct</h3><p>Nous confirmons avec toi la disponibilité et le prix.</p></div>
+</div>
+</div>
+<footer><div class="wrap">
+<h2>Contact</h2>
+<p>Téléphone : 0703629984<br>Lieu : Bouaké, Côte d’Ivoire</p>
+<p>© 2026 CISSÉ</p>
+</div></footer>
+</body>
+</html>
